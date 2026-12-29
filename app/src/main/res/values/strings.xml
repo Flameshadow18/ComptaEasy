@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">ComptaEasy</string>
+    <string name="nav_dashboard">Accueil</string>
+    <string name="nav_documents">Documents</string>
+    <string name="nav_expenses">Dépenses</string>
+    <string name="nav_clients">Clients</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="cd_hero_banner">Bannière ComptaEasy</string>
+    <string name="cd_empty_illustration">Registre vierge prêt à être rempli</string>
+    <string name="cd_company_logo">Logo de l\'entreprise</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_delete">Supprimer</string>
+    <string name="cd_edit">Modifier</string>
+    <string name="cd_share_pdf">Partager en PDF</string>
+    <string name="cd_add">Ajouter</string>
+    <string name="cd_search">Rechercher</string>
+    <string name="cd_clear_search">Effacer la recherche</string>
+    <string name="privacy_title">Confidentialité et données locales</string>
+    <string name="privacy_body">ComptaEasy fonctionne à 100 % hors ligne sur votre appareil. Aucune donnée financière, client ou facture n\'est transmise à un serveur externe. Utilisez l\'export JSON ou CSV dans les Réglages pour sauvegarder votre comptabilité à tout moment.</string>
+</resources>
