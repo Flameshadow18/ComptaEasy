@@ -162,7 +162,7 @@ fun SalesDocEditorScreen(
                     )
                 }
             } else {
-                add(DraftLineItem(description = "PRESTATION DE NETTOYAGE", qty = "1", vatRate = defaultVat))
+                add(DraftLineItem(description = "Prestation de services", qty = "1", vatRate = defaultVat))
             }
         }
     }

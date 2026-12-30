@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ComptaEasy 2026</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;border:0 solid #e2e8f0}
-html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f8fafc;color:#1e293b;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box;border:0 solid #e6dbcd}
+html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#faf6f0;color:#2b1f19;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:transparent}
 table{border-collapse:collapse;width:100%}
-a{color:#4338ca}
+a{color:#943b18}
 :root{
-  --navy:#1e2b5e;--navy-d:#151f47;--indigo:#4f46e5;--indigo-d:#4338ca;--indigo-bg:#eef2ff;
-  --slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;
-  --slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;--slate-900:#0f172a;
-  --emerald:#059669;--emerald-d:#047857;--emerald-bg:#ecfdf5;--emerald-bd:#a7f3d0;
-  --rose:#e11d48;--rose-bg:#fff1f2;--rose-bd:#fecdd3;
-  --amber:#d97706;--amber-bg:#fffbeb;--amber-bd:#fde68a;
-  --sky-bg:#f0f9ff;--sky-bd:#bae6fd;
+  --navy:#7a2e14;--navy-d:#5e220d;--indigo:#b84e24;--indigo-d:#943b18;--indigo-bg:#fbe7dc;
+  --slate-50:#faf6f0;--slate-100:#f3ece2;--slate-200:#e6dbcd;--slate-300:#d5c6b2;
+  --slate-400:#9a8676;--slate-500:#6e5a4c;--slate-600:#57453a;--slate-700:#3e2f26;--slate-900:#2b1f19;
+  --emerald:#4f6f42;--emerald-d:#3b5730;--emerald-bg:#eaf3e5;--emerald-bd:#b8d4ab;
+  --rose:#a62626;--rose-bg:#fdf0ef;--rose-bd:#f2c4c4;
+  --amber:#b87414;--amber-bg:#fef5e4;--amber-bd:#f2d49b;
+  --sky-bg:#f6ede1;--sky-bd:#e4d1b8;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -52,7 +52,7 @@ a{color:#4338ca}
 header.topbar{background:#fff;border-bottom:1px solid var(--slate-200);position:sticky;top:0;z-index:40;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px;padding:6px 16px;max-width:1360px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.brand-ico{width:36px;height:36px;border-radius:10px;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 4px 10px rgba(79,70,229,.25)}
+.brand-ico{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),var(--amber));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 4px 12px rgba(184,78,36,.28)}
 .brand h1{margin:0;font-size:16px;font-weight:800;color:var(--slate-900);letter-spacing:-.02em}
 .brand h1 span{color:var(--indigo);font-size:12px;font-weight:700}
 nav.desk-nav{display:flex;flex-wrap:wrap;gap:2px;font-size:12px}
@@ -100,7 +100,7 @@ main{max-width:1320px;margin:0 auto;padding:20px 16px 48px}
 .btn-wide{width:100%;justify-content:space-between;padding:10px 14px;text-align:left}
 
 .inp,select.inp,textarea.inp{width:100%;border:1px solid var(--slate-300);border-radius:7px;padding:7px 10px;background:#fff;font-size:13px;outline:none}
-.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--indigo);box-shadow:0 0 0 2px rgba(79,70,229,.15)}
+.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--indigo);box-shadow:0 0 0 2px rgba(184,78,36,.18)}
 .inp-sm{padding:4px 7px;font-size:12px;border-radius:5px}
 .inp[readonly],.inp:disabled{background:var(--slate-100);color:var(--slate-500)}
 label.fl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--slate-600);margin-bottom:4px;letter-spacing:.03em}
@@ -113,7 +113,7 @@ label.fl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;c
 table.dt th{background:var(--sky-bg);color:var(--slate-700);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:9px 10px;text-align:left;border-bottom:1px solid var(--slate-200);white-space:nowrap}
 table.dt tr.flt th{background:var(--slate-50);padding:5px 6px}
 table.dt td{padding:9px 10px;border-bottom:1px solid var(--slate-100);font-size:12.5px;vertical-align:top}
-table.dt tbody tr:hover{background:rgba(238,242,255,.45)}
+table.dt tbody tr:hover{background:rgba(251,231,220,.45)}
 table.dt tr.muted-row{opacity:.55}
 table.dt th.r,table.dt td.r{text-align:right}
 table.dt th.c,table.dt td.c{text-align:center}
@@ -123,7 +123,7 @@ table.dt th.sort{cursor:pointer;user-select:none}
 .b-ok{background:var(--emerald-bg);color:var(--emerald-d);border-color:var(--emerald-bd)}
 .b-warn{background:var(--amber-bg);color:#92400e;border-color:var(--amber-bd)}
 .b-err{background:var(--rose-bg);color:#be123c;border-color:var(--rose-bd)}
-.b-info{background:var(--indigo-bg);color:var(--indigo-d);border-color:#c7d2fe}
+.b-info{background:var(--indigo-bg);color:var(--indigo-d);border-color:#f0c4ae}
 .b-sky{background:var(--sky-bg);color:#0369a1;border-color:var(--sky-bd)}
 .b-gray{background:var(--slate-100);color:var(--slate-600);border-color:var(--slate-200)}
 .b-late{background:#d9382b;color:#fff}.b-soon{background:#c6e070;color:#1e293b}
@@ -144,20 +144,30 @@ table.dt th.sort{cursor:pointer;user-select:none}
 .bk-report-h{font-weight:700;color:var(--navy);margin-bottom:6px}
 .bk-report ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
 
-#modal-container{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
-#modal-content{background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:100%;max-width:680px;max-height:92vh;overflow-y:auto;padding:22px}
+#modal-container{position:fixed;inset:0;background:rgba(43,31,25,.58);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+#modal-content{background:#fffdf9;border-radius:14px;box-shadow:0 20px 50px rgba(43,31,25,.28);width:100%;max-width:680px;max-height:92vh;overflow-y:auto;padding:22px}
 #modal-content.wide{max-width:960px}
 #modal-content.narrow{max-width:460px}
 .m-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:14px}
 .m-head h3{margin:0;font-size:17px;font-weight:800;color:var(--slate-900)}
 .m-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;border-top:1px solid var(--slate-200);padding-top:12px;margin-top:14px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--slate-900);color:#fff;font-size:13px;font-weight:600;padding:9px 18px;border-radius:9px;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:95}
-#ctx-menu{position:fixed;background:#fff;border:1px solid var(--slate-200);box-shadow:0 12px 30px rgba(0,0,0,.18);border-radius:9px;padding:6px 0;z-index:80;min-width:220px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--slate-900);color:#fffdf9;font-size:13px;font-weight:600;padding:9px 18px;border-radius:9px;box-shadow:0 10px 25px rgba(43,31,25,.28);z-index:95}
+#ctx-menu{position:fixed;background:#fffdf9;border:1px solid var(--slate-200);box-shadow:0 12px 30px rgba(43,31,25,.18);border-radius:9px;padding:6px 0;z-index:80;min-width:220px}
 #ctx-menu button{display:block;width:100%;text-align:left;padding:8px 14px;font-size:12.5px;font-weight:500;color:var(--slate-700)}
 #ctx-menu button:hover{background:var(--slate-50)}
-#ctx-menu button.danger{color:#be123c}
+#ctx-menu button.danger{color:#a62626}
 #print-overlay{position:fixed;inset:0;background:#fff;z-index:100;overflow-y:auto;padding:24px}
 #print-content{max-width:860px;margin:0 auto;border:1px solid var(--slate-200);border-radius:10px;padding:28px;background:#fff}
+#profile-setup-overlay{position:fixed;inset:0;background:rgba(43,31,25,.66);backdrop-filter:blur(4px);z-index:120;overflow-y:auto;padding:20px 14px;display:flex;align-items:flex-start;justify-content:center}
+#profile-setup-card{width:100%;max-width:660px;background:#fffdf9;border-radius:18px;box-shadow:0 24px 60px rgba(43,31,25,.35);overflow:hidden;margin:auto}
+.ps-hero{background:linear-gradient(135deg,#b84e24,#b87414);color:#fff;padding:22px 24px}
+.ps-hero h2{margin:0;font-size:21px;font-weight:800}
+.ps-hero p{margin:6px 0 0;font-size:13px;opacity:.92}
+.ps-body{padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.ps-err{color:#a62626;font-size:12px;font-weight:600;margin-top:4px}
+.ps-skip{background:#fffdf9;color:#943b18;border:0;font-weight:800;padding:12px 16px;font-size:14px;justify-content:center;box-shadow:0 4px 14px rgba(43,31,25,.16)}
+.ps-skip:hover{background:#fbe7dc!important}
+.guest-banner{background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;color:#5e3900}
 
 .bar-track{height:7px;background:var(--slate-100);border-radius:4px;overflow:hidden}
 .bar-fill{height:7px;border-radius:4px}
@@ -215,7 +225,7 @@ table.dt th.sort{cursor:pointer;user-select:none}
     </nav>
     <div class="top-right">
       <div class="top-meta">
-        <div class="co" id="topbar-company">JACQUET NETTOYAGE - HALY JACQUET</div>
+        <div class="co" id="topbar-company">Espace local</div>
         <div class="ex" id="topbar-exercice">Exercice 2026 : Ouvert</div>
         <div class="sv">
           <span id="save-status" class="c-em">Auto</span> ·
@@ -246,6 +256,13 @@ table.dt th.sort{cursor:pointer;user-select:none}
   <section id="tab-dashboard" class="app-section">
     <div class="sec-head">
       <div><h2>Tableau de Bord &amp; Synthèse Activité</h2><p>Indicateurs clés de gestion et pilotage de la trésorerie en temps réel</p></div>
+    </div>
+    <div id="guest-mode-banner" class="guest-banner hidden">
+      <div>
+        <strong>Mode sans compte actif</strong>
+        <div class="xs">Vos données restent enregistrées localement dans ce navigateur. Complétez le profil de votre entreprise quand vous le souhaitez.</div>
+      </div>
+      <button class="btn btn-amb" onclick="switchTab('settings')">Compléter mon profil &rarr;</button>
     </div>
     <div class="grid g4 mb4">
       <div class="kpi"><div class="lbl">CA Encaissé (TTC)</div><div class="val c-em" id="kpi-ca">0,00 €</div><div class="hint">Factures acquittées</div></div>
@@ -574,28 +591,82 @@ table.dt th.sort{cursor:pointer;user-select:none}
   </div>
   <div id="print-content"></div>
 </div>
+<div id="profile-setup-overlay" class="hidden no-print" role="dialog" aria-modal="true" aria-labelledby="ps-title">
+  <div id="profile-setup-card">
+    <div class="ps-hero">
+      <h2 id="ps-title">Bienvenue sur ComptaEasy</h2>
+      <p>100 % local dans ce navigateur • Aucun compte requis. Accédez immédiatement ou configurez votre entreprise.</p>
+      <div class="fcol gap2 mt3">
+        <button type="button" class="btn btn-wide ps-skip" onclick="skipProfileSetup()">
+          <span>Continuer sans créer de compte</span><span>&rarr;</span>
+        </button>
+        <label class="btn btn-wide" style="justify-content:center;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)">
+          <span>Importer une sauvegarde JSON existante</span>
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+        </label>
+      </div>
+    </div>
+    <form class="ps-body" onsubmit="submitProfileSetup(event)" novalidate>
+      <div>
+        <h3 style="margin:0 0 4px;font-size:15px;color:var(--slate-900)">Ou créez votre profil maintenant (facultatif)</h3>
+        <p class="xs muted" style="margin:0 0 12px">Vous pourrez également renseigner ou modifier ces informations plus tard dans Paramètres.</p>
+        <div class="fcol gap3">
+          <div>
+            <label class="fl" for="setup-name">Raison sociale / Nom de l'entreprise</label>
+            <input id="setup-name" class="inp" placeholder="Ex. Atelier Martin, Cabinet Dupont..." oninput="document.getElementById('setup-name-error').classList.add('hidden')">
+            <div id="setup-name-error" class="ps-err hidden">Saisissez un nom ou cliquez sur « Continuer sans créer de compte ».</div>
+          </div>
+          <div><label class="fl" for="setup-address">Adresse complète</label><textarea id="setup-address" class="inp" rows="2" placeholder="Numéro, rue, code postal, ville"></textarea></div>
+          <div class="grid g2">
+            <div><label class="fl" for="setup-siret">SIRET</label><input id="setup-siret" class="inp mono" inputmode="numeric"></div>
+            <div><label class="fl" for="setup-rcs">RCS</label><input id="setup-rcs" class="inp"></div>
+          </div>
+          <div class="grid g2">
+            <div><label class="fl" for="setup-vat">N° TVA intracommunautaire</label><input id="setup-vat" class="inp mono"></div>
+            <div><label class="fl" for="setup-phone">Téléphone</label><input id="setup-phone" class="inp" inputmode="tel"></div>
+          </div>
+          <div><label class="fl" for="setup-email">E-mail</label><input id="setup-email" class="inp" type="email"></div>
+          <div class="grid g3">
+            <div><label class="fl" for="setup-bankname">Banque</label><input id="setup-bankname" class="inp"></div>
+            <div><label class="fl" for="setup-bic">BIC</label><input id="setup-bic" class="inp mono"></div>
+            <div><label class="fl" for="setup-bankacc">Compte PCG Banque</label><input id="setup-bankacc" class="inp mono" value="512100"></div>
+          </div>
+          <div><label class="fl" for="setup-iban">IBAN</label><input id="setup-iban" class="inp mono"></div>
+          <div><label class="fl" for="setup-legal-text">Mentions légales de facturation</label><textarea id="setup-legal-text" class="inp" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="fcol gap2">
+        <button type="submit" class="btn btn-p btn-wide" style="justify-content:center;padding:12px 16px;font-size:14px">Enregistrer mon profil et commencer</button>
+        <button type="button" class="btn-link" style="padding:8px" onclick="skipProfileSetup()">Passer cette étape et entrer sans compte</button>
+      </div>
+    </form>
+  </div>
+</div>
 <datalist id="dl-clients"></datalist>
 <datalist id="dl-suppliers"></datalist>
 <datalist id="dl-companies"></datalist>
 
 <script>
 const DEFAULT_LEGAL = "Pas d'escompte pour paiement anticipé. Passée la date d'échéance, tout paiement différé entraine l'application d'une pénalité de 3 fois le taux d'intérêt légal (loi 2008-776 du 04/08/2008) ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 euros (Décret 2012-1115 du 02/10/2012).";
-const state = {
-  salesFilter: 'all',
-  company: {
-    name: "JACQUET NETTOYAGE - HALY JACQUET",
-    address: "5 RUE DE BELMONT\nBAT C10 appat 104\n31270 CUGNAUX - FRANCE",
-    siret: "41936722200041",
-    rcs: "RCS TOULOUSE 419 367 222",
-    vatNumber: "FR38419367222",
-    phone: "06-85-79-26-51",
-    email: "jacquet.nettoyage@gmail.com",
-    bankName: "QONTO",
-    iban: "FR7616958000013609830906116",
-    bic: "QNTOFRP1XXX",
+function blankCompany() {
+  return {
+    name: "",
+    address: "",
+    siret: "",
+    rcs: "",
+    vatNumber: "",
+    phone: "",
+    email: "",
+    bankName: "",
+    iban: "",
+    bic: "",
     bankAccount: "512100",
     legalText: DEFAULT_LEGAL
-  },
+  };
+}
+const state = {
+  salesFilter: 'all',
+  company: blankCompany(),
   contacts: [],
   invoices: [],
   cancelledInvoices: [],
@@ -627,7 +698,7 @@ const PCG_BASE = {
   '445660':'TVA déductible biens et services','445670':'Crédit de TVA à reporter','445710':'TVA collectée','445830':'TVA - remboursement demandé',
   '447000':'Autres impôts et taxes','455000':'Associés - comptes courants','467000':'Autres comptes débiteurs/créditeurs','471000':"Compte d'attente",
   '486000':"Charges constatées d'avance",'487000':"Produits constatés d'avance",
-  '512000':'Banque','512100':'Banque (Qonto)','531000':'Caisse','580000':'Virements internes',
+  '512000':'Banque','512100':'Banque (compte bancaire)','531000':'Caisse','580000':'Virements internes',
   '701000':'Ventes de produits finis','706000':'Prestations de services','707000':'Ventes de marchandises','708000':'Produits activités annexes',
   '709000':'Rabais, remises, ristournes accordés','740000':"Subventions d'exploitation",'758000':'Produits divers de gestion',
   '761000':'Produits de participations','768000':'Autres produits financiers','771000':'Produits exceptionnels de gestion',
@@ -890,6 +961,8 @@ function renderDashboard() {
   }
   setT('kpi-resultat-title', `Résultat net provisoire ${yr}`);
   setT('kpi-resultat-sub', `Produits HT ${fmtMoney(prod)} – Charges HT ${fmtMoney(chg)} (journal)`);
+  const gb = document.getElementById('guest-mode-banner');
+  if (gb) gb.classList.toggle('hidden', hasCompanyProfile());
 }
 
 /* =====================================================================
@@ -1399,7 +1472,7 @@ function initVentesData() {
 const legalTouched = { sd: false, inv: false };
 function legalBlock(prefix, doc, isBL) {
   const n = (doc && doc.nature) || DEFAULT_NATURE;
-  return `<div class="card-p" style="background:rgba(238,242,255,.45);border:1px solid #c7d2fe;border-radius:10px">
+  return `<div class="card-p" style="background:rgba(251,231,220,.45);border:1px solid #f0c4ae;border-radius:10px">
     <div class="grid g3 gap3">
       <div><label class="fl">SIREN du client</label>
         <input id="${prefix}-siren" type="text" inputmode="numeric" maxlength="11" placeholder="9 chiffres (vide si particulier)" value="${cEsc(fmtSiren(doc ? doc.clientSiren : ''))}" oninput="legalTouched.${prefix}=true" class="inp"></div>
@@ -1462,7 +1535,7 @@ function recurrenceBlock(prefix, doc) {
   const on = !!(linked && linked.active);
   const freq = linked ? linked.frequency : 'mensuelle';
   const end = linked && parseFRDate(linked.endDate) ? toInputDate(parseFRDate(linked.endDate)) : '';
-  return `<div class="card-p" style="background:rgba(238,242,255,.45);border:1px solid #c7d2fe;border-radius:10px">
+  return `<div class="card-p" style="background:rgba(251,231,220,.45);border:1px solid #f0c4ae;border-radius:10px">
     <label class="flex center gap2 bold sm" style="cursor:pointer;justify-content:flex-start">
       <input id="${prefix}-rec-on" type="checkbox" ${on ? 'checked' : ''} onchange="document.getElementById('${prefix}-rec-opts').classList.toggle('hidden',!this.checked)"> Facture récurrente
     </label>
@@ -1617,9 +1690,9 @@ function areaChartSVG(series) {
   let g = '';
   for (let k = 0; k <= 4; k++) {
     const v = (max * k) / 4, yy = y(v);
-    g += `<line x1="${L}" x2="${W - R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="${L - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#94a3b8">${Math.round(v).toLocaleString('fr-FR')}</text>`;
+    g += `<line x1="${L}" x2="${W - R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="#e6dbcd" stroke-dasharray="3 3"/><text x="${L - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#9a8676">${Math.round(v).toLocaleString('fr-FR')}</text>`;
   }
-  MONTHS.forEach((mm, i) => { g += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#94a3b8">${mm}</text>`; });
+  MONTHS.forEach((mm, i) => { g += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#9a8676">${mm}</text>`; });
   series.forEach(s => {
     const pts = s.values.map((v, i) => [x(i), y(v)]);
     const line = smoothPath(pts, T, T + ph);
@@ -1686,14 +1759,14 @@ function renderVentesSynthese() {
   let big, sub, series;
   if (m === 'ht') {
     big = sum(S.ht); sub = `TVA collectée : <b>${fmt0(sum(S.tva))}</b>`;
-    series = [{ name: 'Ventes HT', values: S.ht, color: '#4f46e5' }, { name: 'TVA collectée', values: S.tva, color: '#14b8a6' }];
+    series = [{ name: 'Ventes HT', values: S.ht, color: '#b84e24' }, { name: 'TVA collectée', values: S.tva, color: '#4f6f42' }];
   } else if (m === 'du') {
     const late = state.invoices.filter(i => { const d = parseFRDate(i.date); return d && d.getFullYear() === y && calcRestantDu(i) > 0.005 && calcDelayDays(i) > 0; });
     big = sum(S.due); sub = `dont en retard : <b>${fmt0(r2c(late.reduce((s, i) => s + calcRestantDu(i), 0)))}</b> (${late.length} facture${late.length > 1 ? 's' : ''})`;
-    series = [{ name: 'Reste à encaisser', values: S.due, color: '#f59e0b' }];
+    series = [{ name: 'Reste à encaisser', values: S.due, color: '#b87414' }];
   } else {
     big = sum(S.ttc); sub = `Encaissé : <b>${fmt0(sum(S.paid))}</b> · Reste à encaisser : <b>${fmt0(sum(S.due))}</b>`;
-    series = [{ name: 'Ventes TTC', values: S.ttc, color: '#4f46e5' }, { name: 'Encaissements', values: S.paid, color: '#14b8a6' }];
+    series = [{ name: 'Ventes TTC', values: S.ttc, color: '#b84e24' }, { name: 'Encaissements', values: S.paid, color: '#4f6f42' }];
   }
   const stats = ventesStats(y);
   const years = new Set([getToday().getFullYear(), y]);
@@ -1724,8 +1797,8 @@ function renderVentesSynthese() {
       </div>
       <div class="card card-p">
         <h3 class="bold mb3">Statistiques clients et articles</h3>
-        <p class="xxs bold upper muted mb1">Meilleurs clients (TTC)</p>${barList(stats.clients, '#4f46e5')}
-        <p class="xxs bold upper muted mt3 mb1">Meilleurs articles (HT)</p>${barList(stats.articles, '#14b8a6')}
+        <p class="xxs bold upper muted mb1">Meilleurs clients (TTC)</p>${barList(stats.clients, '#b84e24')}
+        <p class="xxs bold upper muted mt3 mb1">Meilleurs articles (HT)</p>${barList(stats.articles, '#4f6f42')}
       </div>
     </div>
   </div>`;
@@ -1943,7 +2016,7 @@ function headerBlock(prefix, label, withNumber) {
   return `<div class="grid g2 gap4 card-p" style="border:1px solid var(--bd);border-radius:10px">
     <div class="xs"><p class="bold sm">${cEsc(co.name)}</p><p class="bold">SIRET : ${cEsc(co.siret)}</p><p class="pre">${cEsc(co.address)}</p>${co.phone ? `<p>Tél : ${cEsc(co.phone)}</p>` : ''}${co.email ? `<p>${cEsc(co.email)}</p>` : ''}<p class="muted mt1">TVA ${cEsc(co.vatNumber)} · ${cEsc(co.rcs || '')}</p></div>
     <div>
-      ${withNumber ? `<div class="flex center end gap2 mb2"><span class="bold xs">${label}</span><input id="${prefix}-number" type="text" readonly class="inp-sm mono bold right" style="width:180px;background:#f1f5f9"></div>` : `<p class="right bold xs mb2">${label}</p>`}
+      ${withNumber ? `<div class="flex center end gap2 mb2"><span class="bold xs">${label}</span><input id="${prefix}-number" type="text" readonly class="inp-sm mono bold right" style="width:180px;background:#f3ece2"></div>` : `<p class="right bold xs mb2">${label}</p>`}
       <div id="${prefix}-clientbox" class="xs p2" style="border:1px solid var(--bd2);border-radius:8px;min-height:64px"></div>
     </div>
   </div>`;
@@ -2022,7 +2095,7 @@ function openSalesDocModal(type, id = null) {
         ${type === 'recurring' ? `<div><label class="fl">Périodicité</label><select id="sd-freq" class="inp">${Object.entries(FREQ).map(([k, f]) => `<option value="${k}" ${doc && doc.frequency === k ? 'selected' : ''}>${f.label}</option>`).join('')}</select></div>` : `<div><label class="fl">${cfg.date2}</label><input id="sd-date2" type="date" value="${d2 ? toInputDate(d2) : ''}" onchange="sdDraft.date2Touched=true" class="inp"></div>`}
       </div>
       ${legalBlock('sd', doc, type === 'bl')}
-      <div class="card-p" style="background:#f8fafc;border:1px solid var(--bd);border-radius:10px">
+      <div class="card-p" style="background:#faf6f0;border:1px solid var(--bd);border-radius:10px">
         <div id="sd-lines-head"></div>
         <div id="sd-lines" class="flex fcol gap2 mt2"></div>
         <div class="flex fwrap between center gap2 mt3">
@@ -2197,15 +2270,15 @@ function pdfDescription(desc) {
   return `<div style="font-weight:700">${richLines(first)}</div>` + (lines.length ? `<div style="margin-top:6px;white-space:pre-line">${richLines(lines.join('\n'))}</div>` : '');
 }
 function paperDoc(o) {
-  const co = state.company, c = o.client, bd = '1px solid #b9c3e6';
-  const head = o.navy ? 'background:#2c3a7a;color:#fff' : 'background:#e2e8f0;color:#111';
+  const co = state.company, c = o.client, bd = '1px solid #e4d1b8';
+  const head = o.navy ? 'background:#7a2e14;color:#fff' : 'background:#f3ece2;color:#2b1f19';
   const th = (t, w, al) => `<th style="padding:7px 8px;text-align:${al || 'right'};font-size:11px;${w ? 'width:' + w : ''}">${t}</th>`;
   const td = (v, al) => `<td style="padding:8px;vertical-align:top;text-align:${al || 'right'};border-left:${bd};font-size:11px">${v}</td>`;
   const vat = {};
   o.items.filter(i => !i.isText).forEach(i => { const k = +i.vatRate || 0; const e = vat[k] || (vat[k] = { ht: 0, tva: 0 }); e.ht += lineHT(i); e.tva += lineHT(i) * k / 100; });
   const rates = Object.keys(vat).map(Number).sort((a, b) => b - a), idx = r => rates.indexOf(r) + 1;
   const ht = r2c(calcDocHT(o)), tva = r2c(calcDocTVA(o)), ttc = r2c(calcDocTTC(o));
-  const box = 'border:1px solid #94a3b8;padding:8px 10px;font-size:11px';
+  const box = 'border:1px solid #9a8676;padding:8px 10px;font-size:11px';
   const hasDisc = !o.isBL && o.items.some(i => !i.isText && +i.discount > 0);
   const disTd = i => hasDisc ? td(+i.discount > 0 ? (+i.discount).toFixed(2) + ' %' : '') : '';
   const emptyCols = (o.isBL ? 2 : 4 + (hasDisc ? 1 : 0));
@@ -2222,14 +2295,15 @@ function paperDoc(o) {
       <tr><td style="padding:4px 8px">Total HT</td><td style="padding:4px 8px;text-align:right">${pdfMoney(ht)}</td></tr>
       <tr><td style="padding:4px 8px">Total TVA</td><td style="padding:4px 8px;text-align:right">${pdfMoney(tva)}</td></tr>
       <tr style="font-weight:700"><td style="padding:4px 8px">Total TTC</td><td style="padding:4px 8px;text-align:right">${pdfMoney(ttc)}</td></tr>
-      ${o.totalDue !== undefined ? `<tr style="background:#f1f5f9;font-weight:700"><td style="padding:5px 8px">Total dû</td><td style="padding:5px 8px;text-align:right">${pdfMoney(o.totalDue)}</td></tr>` : ''}
+      ${o.totalDue !== undefined ? `<tr style="background:#f3ece2;font-weight:700"><td style="padding:5px 8px">Total dû</td><td style="padding:5px 8px;text-align:right">${pdfMoney(o.totalDue)}</td></tr>` : ''}
     </table>
   </div>`;
-  const bank = o.bank === false ? '' : `<div style="${box};margin-top:16px;display:inline-block;min-width:240px;line-height:1.45"><b>Coordonnées bancaires :</b><br>${cEsc(co.bankName)}<br><b>IBAN</b> : ${cEsc(co.iban)}<br><b>BIC</b> : ${cEsc(co.bic)}</div>`;
+  const hasBank = Boolean((co.bankName || '').trim() || (co.iban || '').trim() || (co.bic || '').trim());
+  const bank = (o.bank === false || !hasBank) ? '' : `<div style="${box};margin-top:16px;display:inline-block;min-width:240px;line-height:1.45"><b>Coordonnées bancaires :</b>${co.bankName ? `<br>${cEsc(co.bankName)}` : ''}${co.iban ? `<br><b>IBAN</b> : ${cEsc(co.iban)}` : ''}${co.bic ? `<br><b>BIC</b> : ${cEsc(co.bic)}` : ''}</div>`;
   return `<div style="font-family:system-ui,Arial,sans-serif;color:#111;min-height:920px;display:flex;flex-direction:column">
     <div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="font-weight:700;font-size:13px">${cEsc(co.name)}</div><div style="text-align:right"><div style="font-weight:700;font-size:13px">${cEsc(o.title)} ${cEsc(o.number)}</div><div style="font-size:11px;margin-top:3px">Date : ${cEsc(o.date)}</div></div></div>
-    <div style="font-size:11px;line-height:1.4;margin-top:20px"><div style="font-weight:700">SIRET : ${cEsc(co.siret)}</div><div style="font-weight:700;white-space:pre-line">${cEsc(co.address)}</div>${co.phone ? `<div>Tél : ${cEsc(co.phone)}</div>` : ''}${co.email ? `<div>${cEsc(co.email)}</div>` : ''}</div>
-    <div style="margin:24px 0 0 auto;width:48%;min-height:80px;border:1px solid #64748b;padding:8px 10px;font-size:11px;line-height:1.4"><div style="font-weight:700">${cEsc(c.name)}</div><div style="white-space:pre-line">${cEsc(c.address || '')}</div>${o.legalC && o.legalC.clientSiren ? `<div style="margin-top:4px">SIREN : ${cEsc(fmtSiren(o.legalC.clientSiren))}</div>` : ''}${o.legalC && o.legalC.clientVat ? `<div>N° TVA intracom. : ${cEsc(o.legalC.clientVat)}</div>` : ''}</div>
+    <div style="font-size:11px;line-height:1.4;margin-top:20px">${co.siret ? `<div style="font-weight:700">SIRET : ${cEsc(co.siret)}</div>` : ''}${co.address ? `<div style="font-weight:700;white-space:pre-line">${cEsc(co.address)}</div>` : ''}${co.phone ? `<div>Tél : ${cEsc(co.phone)}</div>` : ''}${co.email ? `<div>${cEsc(co.email)}</div>` : ''}</div>
+    <div style="margin:24px 0 0 auto;width:48%;min-height:80px;border:1px solid #6e5a4c;padding:8px 10px;font-size:11px;line-height:1.4"><div style="font-weight:700">${cEsc(c.name)}</div><div style="white-space:pre-line">${cEsc(c.address || '')}</div>${o.legalC && o.legalC.clientSiren ? `<div style="margin-top:4px">SIREN : ${cEsc(fmtSiren(o.legalC.clientSiren))}</div>` : ''}${o.legalC && o.legalC.clientVat ? `<div>N° TVA intracom. : ${cEsc(o.legalC.clientVat)}</div>` : ''}</div>
     <div style="font-size:11px;margin:14px 0 10px">${o.linked ? cEsc(o.linked) + '<br>' : ''}${o.objet ? `<span style="font-weight:700">Objet : ${cEsc(o.objet)}</span>` : ''}${o.legalC && !o.isBL ? `<div style="margin-top:4px">Nature de l'opération : <b>${cEsc(o.legalC.nature)}</b></div>` : ''}</div>
     <table style="width:100%;border-collapse:collapse;border:${bd}"><thead><tr style="${head}">${th('Désignation', '', 'left')}${th(o.isBL ? 'Qté.' : 'Qté.', '60px')}${o.isBL ? th('Unité', '90px') : th(o.navy ? 'P.U HT' : 'PU HT', '95px') + (hasDisc ? th('Remise', '70px') : '') + th('Total HT', '95px') + th('TVA %', '95px')}</tr></thead><tbody>${rowsHtml}</tbody></table>
     ${sumBox}${bank}
@@ -2306,7 +2380,7 @@ function postInvoiceEntries(inv) {
   const ht = r2c(ttc - vats.reduce((s, [, a]) => s + a, 0));
   const pc = inv.number;
   state.journal.unshift({ id: nextJid(), date: ds, account: client.accountCode || '411000', label: `Client ${client.name} - Facture ${inv.number}`, debit: ttc, credit: 0, piece: pc });
-  state.journal.unshift({ id: nextJid(), date: ds, account: '706000', label: `Prestations Nettoyage - Facture ${inv.number}`, debit: 0, credit: ht, piece: pc });
+  state.journal.unshift({ id: nextJid(), date: ds, account: '706000', label: `Prestations - Facture ${inv.number}`, debit: 0, credit: ht, piece: pc });
   vats.forEach(([rate, amt]) => state.journal.unshift({ id: nextJid(), date: ds, account: '445710', label: `TVA Collectée (${rate}%) - Facture ${inv.number}`, debit: 0, credit: amt, piece: pc }));
 }
 
@@ -2487,7 +2561,7 @@ function toggleInvoiceSent(id) {
 function openInvoiceModal() {
   const clients = state.contacts.filter(c => c.type === 'Client' && c.active !== false).sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
   if (!clients.length) return alert('Aucun client actif : créez d\'abord un client dans l\'onglet Contacts.');
-  invDraft.lines = [{ desc: 'PRESTATION DE NETTOYAGE', qty: 1, price: '', vat: 20, disc: '' }];
+  invDraft.lines = [{ desc: 'Prestation de services', qty: 1, price: '', vat: 20, disc: '' }];
   invDraft.showDiscount = false;
   invDraft.dueTouched = false;
   const today = getToday();
@@ -2570,7 +2644,7 @@ function updateInvTotals() {
   box.innerHTML = `<div style="width:260px" class="flex fcol gap1">
     <div class="flex between"><span>Total HT</span><b class="mono">${fmtMoney(calcDocHT(doc))}</b></div>
     <div class="flex between"><span>TVA</span><b class="mono">${fmtMoney(calcDocTVA(doc))}</b></div>
-    <div class="flex between lg xbold c-indigo" style="border-top:1px solid #cbd5e1;padding-top:6px"><span>Total TTC</span><span class="mono">${fmtMoney(calcDocTTC(doc))}</span></div></div>`;
+    <div class="flex between lg xbold c-indigo" style="border-top:1px solid #d5c6b2;padding-top:6px"><span>Total TTC</span><span class="mono">${fmtMoney(calcDocTTC(doc))}</span></div></div>`;
 }
 
 function saveInvoiceFromModal() {
@@ -2735,7 +2809,7 @@ function renderReminders() {
     const client = getContact(inv.contactId), restant = calcRestantDu(inv), delay = calcDelayDays(inv);
     const rem = inv.reminders || [];
     return `<div class="card card-p flex fcol gap3">
-      <div class="flex between" style="border-bottom:1px solid #e2e8f0;padding-bottom:10px">
+      <div class="flex between" style="border-bottom:1px solid #e6dbcd;padding-bottom:10px">
         <div>
           <span class="badge b-err">${delay} jours de retard</span>
           <h3 class="bold mt1">${cEsc(inv.number)} - ${cEsc(client.name)}</h3>
@@ -4315,7 +4389,7 @@ function bkGenView() {
   }).join('') || '<tr><td colspan="10" class="tc muted p4">Aucune ligne de relevé à analyser.</td></tr>';
   const pendingN = state.pendingEntries.filter(e => e.status === 'pending_validation').length;
   return bkCard(`<div class="card-p flex fwrap between center gap2"><div><h3>Génération d'écritures</h3><p class="xs muted">Propose les écritures d'achats, TVA, URSSAF ou exploitant avant validation.</p></div><button class="btn btn-sm" onclick="switchTab('purchases');setPurchTab('pending')">À valider (${pendingN}) →</button></div>
-    <div class="card-p flex fwrap center gap2" style="border-top:1px solid #e2e8f0"><input class="inp-sm" style="max-width:220px" value="${cEsc(genUI.q)}" onchange="genSetFilter('q',this.value)" placeholder="Rechercher..."><select class="inp-sm" style="max-width:170px" onchange="genSetFilter('filter',this.value)">${[['all', 'Toutes'], ['achat', 'Achats'], ['tva', 'TVA'], ['urssaf', 'URSSAF'], ['other', 'Autres'], ['dup', 'Doublons']].map(([v, l]) => `<option value="${v}" ${f === v ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn btn-sm" onclick="genSelectKnown()">Cocher reconnues</button><button class="btn btn-sm btn-em" onclick="genSend([...genUI.sel])" ${genUI.sel.size ? '' : 'disabled'}>Envoyer sélection (${genUI.sel.size})</button></div>
+    <div class="card-p flex fwrap center gap2" style="border-top:1px solid #e6dbcd"><input class="inp-sm" style="max-width:220px" value="${cEsc(genUI.q)}" onchange="genSetFilter('q',this.value)" placeholder="Rechercher..."><select class="inp-sm" style="max-width:170px" onchange="genSetFilter('filter',this.value)">${[['all', 'Toutes'], ['achat', 'Achats'], ['tva', 'TVA'], ['urssaf', 'URSSAF'], ['other', 'Autres'], ['dup', 'Doublons']].map(([v, l]) => `<option value="${v}" ${f === v ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn btn-sm" onclick="genSelectKnown()">Cocher reconnues</button><button class="btn btn-sm btn-em" onclick="genSend([...genUI.sel])" ${genUI.sel.size ? '' : 'disabled'}>Envoyer sélection (${genUI.sel.size})</button></div>
     <div class="overflow-x"><table class="dt"><thead><tr><th></th><th>Date</th><th>Libellé</th><th>Type</th><th class="r">TTC</th><th class="r">HT</th><th>TVA %</th><th class="r">TVA</th><th>Compte</th><th></th></tr></thead><tbody>${trs}</tbody></table></div>`);
 }
 
@@ -5711,11 +5785,101 @@ const persistSnapshot = withContacts => {
   return o;
 };
 
+function isLegacyDefaultCompany(c) {
+  if (!c || typeof c !== 'object') return false;
+  const name = String(c.name || '').trim().toUpperCase();
+  const siret = String(c.siret || '').replace(/\s+/g, '');
+  const email = String(c.email || '').trim().toLowerCase();
+  return name === 'JACQUET NETTOYAGE - HALY JACQUET' ||
+    siret === '41936722200041' ||
+    email === 'jacquet.nettoyage@gmail.com';
+}
+
+function hasCompanyProfile() {
+  return Boolean(state.company && String(state.company.name || '').trim());
+}
+
+function openProfileSetup() {
+  const ov = document.getElementById('profile-setup-overlay');
+  if (!ov) return;
+  const c = state.company || blankCompany();
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  set('setup-name', c.name);
+  set('setup-address', c.address);
+  set('setup-siret', c.siret);
+  set('setup-rcs', c.rcs);
+  set('setup-vat', c.vatNumber);
+  set('setup-phone', c.phone);
+  set('setup-email', c.email);
+  set('setup-bankname', c.bankName);
+  set('setup-bic', c.bic);
+  set('setup-bankacc', c.bankAccount || '512100');
+  set('setup-iban', c.iban);
+  set('setup-legal-text', c.legalText || DEFAULT_LEGAL);
+  const err = document.getElementById('setup-name-error');
+  if (err) err.classList.add('hidden');
+  ov.classList.remove('hidden');
+  const inp = document.getElementById('setup-name');
+  if (inp) setTimeout(() => inp.focus(), 50);
+}
+
+function closeProfileSetup() {
+  const ov = document.getElementById('profile-setup-overlay');
+  if (ov) ov.classList.add('hidden');
+}
+
+function submitProfileSetup(evt) {
+  if (evt && evt.preventDefault) evt.preventDefault();
+  const g = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  const name = g('setup-name');
+  if (!name) {
+    const err = document.getElementById('setup-name-error');
+    if (err) err.classList.remove('hidden');
+    const inp = document.getElementById('setup-name');
+    if (inp) inp.focus();
+    return;
+  }
+  state.company = {
+    name,
+    address: g('setup-address'),
+    siret: g('setup-siret'),
+    rcs: g('setup-rcs'),
+    vatNumber: g('setup-vat'),
+    phone: g('setup-phone'),
+    email: g('setup-email'),
+    bankName: g('setup-bankname'),
+    bic: g('setup-bic'),
+    bankAccount: g('setup-bankacc') || '512100',
+    iban: g('setup-iban'),
+    legalText: g('setup-legal-text') || DEFAULT_LEGAL
+  };
+  syncSettingsInputs();
+  closeProfileSetup();
+  try { localStorage.setItem(SKIP_SETUP_KEY, '1'); } catch (e) {}
+  persistTick();
+  refreshAll();
+  showToast('Profil enregistré');
+}
+
+const SKIP_SETUP_KEY = 'comptaeasy.vierge.skipSetup.v1';
+
+function hasSkippedSetup() {
+  try { return localStorage.getItem(SKIP_SETUP_KEY) === '1'; } catch (e) { return false; }
+}
+
+function skipProfileSetup() {
+  try { localStorage.setItem(SKIP_SETUP_KEY, '1'); } catch (e) {}
+  closeProfileSetup();
+  syncSettingsInputs();
+  refreshAll();
+  showToast('Accès direct sans compte activé');
+}
+
 function syncSettingsInputs() {
-  const c = state.company || {};
+  const c = state.company || blankCompany();
   const set = (id, v) => {
     const e = document.getElementById(id);
-    if (e && v !== undefined && v !== null) e.value = v;
+    if (e) e.value = (v !== undefined && v !== null) ? v : '';
   };
   set('comp-name', c.name);
   set('comp-address', c.address);
@@ -5728,9 +5892,9 @@ function syncSettingsInputs() {
   set('comp-bic', c.bic);
   set('comp-bankacc', c.bankAccount || '512100');
   set('comp-iban', c.iban);
-  set('comp-legal-text', c.legalText);
+  set('comp-legal-text', c.legalText || DEFAULT_LEGAL);
   const tc = document.getElementById('topbar-company');
-  if (tc && c.name) tc.textContent = c.name;
+  if (tc) tc.textContent = (c.name || '').trim() || 'Espace local';
 }
 
 function saveSettings() {
@@ -5739,8 +5903,9 @@ function saveSettings() {
     return e ? e.value : fallback;
   };
   const c = state.company;
+  const nextName = String(g('comp-name', c.name) || '').trim();
   Object.assign(c, {
-    name: g('comp-name', c.name),
+    name: nextName,
     address: g('comp-address', c.address),
     siret: g('comp-siret', c.siret),
     rcs: g('comp-rcs', c.rcs),
@@ -5754,13 +5919,19 @@ function saveSettings() {
     legalText: g('comp-legal-text', c.legalText)
   });
   const tc = document.getElementById('topbar-company');
-  if (tc) tc.textContent = c.name;
+  if (tc) tc.textContent = c.name || 'Espace local';
   persistTick();
+  refreshAll();
   showToast('Paramètres mis à jour');
 }
 
 function applyBackup(d, withContacts) {
   PERSIST_KEYS.forEach(k => { if (d[k] !== undefined) state[k] = d[k]; });
+  if (isLegacyDefaultCompany(state.company)) {
+    const keepAccount = (state.company && state.company.bankAccount) || '512100';
+    const keepLegal = (state.company && state.company.legalText) || DEFAULT_LEGAL;
+    state.company = Object.assign(blankCompany(), { bankAccount: keepAccount, legalText: keepLegal });
+  }
   if (withContacts && Array.isArray(d.contacts)) {
     state.contacts = d.contacts.map(normalizeContact);
     saveContactsLS();
@@ -5798,16 +5969,16 @@ function renderSaveStatus() {
   try { last = parseInt(localStorage.getItem(PERSIST_EXPORT_KEY), 10) || null; } catch (e) {}
   const days = last ? (Date.now() - last) / 864e5 : null;
   if (_persistErr) {
-    el.style.color = '#be123c';
+    el.style.color = '#a62626';
     el.textContent = 'Sauvegarde auto impossible : exportez un fichier';
     return;
   }
   const hm = _persistTime ? `${pad2(_persistTime.getHours())}:${pad2(_persistTime.getMinutes())}` : '';
   if (persistHasData() && (last === null || days > 7)) {
-    el.style.color = '#b45309';
+    el.style.color = '#9e620d';
     el.textContent = `Auto ${hm} · export de secours à faire`;
   } else {
-    el.style.color = '#047857';
+    el.style.color = '#3b5730';
     el.textContent = `Enregistré automatiquement${hm ? ' à ' + hm : ''}`;
   }
 }
@@ -5876,6 +6047,8 @@ async function importBackup(evt) {
   persistTick();
   refreshAll();
   if (typeof closeModal === 'function') closeModal();
+  if (hasCompanyProfile() || hasSkippedSetup()) closeProfileSetup();
+  else openProfileSetup();
   showToast('Sauvegarde restaurée');
 }
 
@@ -6007,6 +6180,7 @@ function initApp() {
   switchTab('dashboard');
   startAutosave();
   renderBackupFolder();
+  if (!hasCompanyProfile() && !hasSkippedSetup()) openProfileSetup();
 }
 
 window.onload = initApp;

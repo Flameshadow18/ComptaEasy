@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -81,6 +82,7 @@ import com.example.ui.screens.ContactsScreen
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.EtatsScreen
 import com.example.ui.screens.FacturesScreen
+import com.example.ui.screens.ProfileSetupScreen
 import com.example.ui.screens.RelancesScreen
 import com.example.ui.screens.SalesDocEditorScreen
 import com.example.ui.screens.SettingsScreen
@@ -133,6 +135,10 @@ fun ComptaEasyApp(viewModel: ComptaViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val prefs = remember(context) {
+        context.getSharedPreferences("comptaeasy_prefs", android.content.Context.MODE_PRIVATE)
+    }
+    var skipSetup by remember { mutableStateOf(prefs.getBoolean("skip_profile_setup", false)) }
     val scope = rememberCoroutineScope()
 
     var currentRoute by rememberSaveable { mutableStateOf(AppRoute.DASHBOARD) }
@@ -308,12 +314,58 @@ fun ComptaEasyApp(viewModel: ComptaViewModel) {
 
     val isSecondary = currentRoute !in topLevelRoutes
 
+    val needsProfileSetup = state.isLoaded && state.profile.companyName.isBlank() && !skipSetup
+
     // Handle Android Back button for secondary screens
-    if (isSecondary && editorSession == null) {
+    if (!needsProfileSetup && isSecondary && editorSession == null) {
         BackHandler { currentRoute = AppRoute.PLUS }
     }
 
     val selectedNavRoute = if (isSecondary) AppRoute.PLUS else currentRoute
+
+    if (!state.isLoaded) {
+        Scaffold(
+            contentWindowInsets = WindowInsets.safeDrawing,
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        }
+        return
+    }
+
+    if (needsProfileSetup) {
+        Scaffold(
+            contentWindowInsets = WindowInsets.safeDrawing,
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+        ) { innerPadding ->
+            ProfileSetupScreen(
+                initialProfile = state.profile,
+                onCreateProfile = { newProfile ->
+                    prefs.edit().putBoolean("skip_profile_setup", true).apply()
+                    skipSetup = true
+                    currentRoute = AppRoute.DASHBOARD
+                    viewModel.saveProfile(newProfile)
+                },
+                onSkipSetup = {
+                    prefs.edit().putBoolean("skip_profile_setup", true).apply()
+                    skipSetup = true
+                    currentRoute = AppRoute.DASHBOARD
+                },
+                onImportBackupJson = {
+                    openBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
+        return
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useRail = maxWidth >= 600.dp
@@ -424,7 +476,8 @@ fun ComptaEasyApp(viewModel: ComptaViewModel) {
                                 onOpenVentes = { currentRoute = AppRoute.VENTES },
                                 onOpenContacts = { currentRoute = AppRoute.CONTACTS },
                                 onOpenAchats = { currentRoute = AppRoute.ACHATS },
-                                onOpenEtats = { currentRoute = AppRoute.ETATS }
+                                onOpenEtats = { currentRoute = AppRoute.ETATS },
+                                onOpenSettings = { currentRoute = AppRoute.SETTINGS }
                             )
 
                             AppRoute.VENTES -> VentesScreen(

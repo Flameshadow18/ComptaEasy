@@ -72,7 +72,6 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.theme.JetBrainsMono
 import com.example.ui.theme.MonoAmountStyle
-import com.example.ui.theme.OutlineMist
 import com.example.util.Formatters
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -138,7 +137,7 @@ fun KpiCard(
             ),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, OutlineMist),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -244,7 +243,7 @@ fun EmptyStateCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, OutlineMist)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Column(
             modifier = Modifier
@@ -332,7 +331,7 @@ fun SearchField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surface,
             unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-            unfocusedBorderColor = OutlineMist
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline
         )
     )
 }
@@ -417,7 +416,7 @@ fun DatePickerField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surface,
             unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-            unfocusedBorderColor = OutlineMist
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline
         )
     )
 
@@ -681,7 +680,7 @@ fun CardSurface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, OutlineMist),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Box(modifier = Modifier.padding(contentPadding)) {

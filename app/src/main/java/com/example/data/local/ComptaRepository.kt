@@ -37,9 +37,31 @@ class ComptaRepository(private val dao: ComptaDao) {
     val customAccounts: Flow<List<CustomAccountEntity>> = dao.observeCustomAccounts()
 
     suspend fun ensureDefaults() {
-        if (dao.getProfileOnce() == null) {
+        val existing = dao.getProfileOnce()
+        if (existing == null) {
             dao.upsertProfile(CompanyProfileEntity())
+        } else if (existing.isLegacyDefaultProfile()) {
+            dao.upsertProfile(
+                CompanyProfileEntity(
+                    id = 1,
+                    bankAccountCode = existing.bankAccountCode.ifBlank { "512100" },
+                    vatExempt = existing.vatExempt,
+                    defaultVatRate = existing.defaultVatRate,
+                    paymentTermsDays = existing.paymentTermsDays,
+                    invoiceFooter = existing.invoiceFooter,
+                    lastBackupMillis = existing.lastBackupMillis
+                )
+            )
         }
+    }
+
+    private fun CompanyProfileEntity.isLegacyDefaultProfile(): Boolean {
+        val normalizedName = companyName.trim().uppercase()
+        val normalizedSiret = siret.replace(Regex("\\s+"), "")
+        val normalizedEmail = email.trim().lowercase()
+        return normalizedName == "JACQUET NETTOYAGE - HALY JACQUET" ||
+            normalizedSiret == "41936722200041" ||
+            normalizedEmail == "jacquet.nettoyage@gmail.com"
     }
 
     suspend fun getProfileOnce(): CompanyProfileEntity {
@@ -526,7 +548,7 @@ class ComptaRepository(private val dao: ComptaDao) {
                 dateMillis = inv.dateMillis,
                 pieceRef = inv.number,
                 accountCode = "706000",
-                label = "Prestations Nettoyage - Facture ${inv.number}",
+                label = "Prestations - Facture ${inv.number}",
                 debit = 0.0,
                 credit = ht,
                 validDateMillis = now

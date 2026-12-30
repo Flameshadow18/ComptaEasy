@@ -146,7 +146,7 @@ val PCG_BASE: Map<String, String> = mapOf(
     "486000" to "Charges constatées d'avance",
     "487000" to "Produits constatés d'avance",
     "512000" to "Banque",
-    "512100" to "QONTO (compte bancaire)",
+    "512100" to "Banque (compte bancaire)",
     "531000" to "Caisse",
     "580000" to "Virements internes",
     "701000" to "Ventes de produits finis",
@@ -204,7 +204,7 @@ val COUNTRIES_FR: List<String> = listOf(
 fun isSupplierAccount(code: String): Boolean =
     code.startsWith("60") || code.startsWith("61") || code.startsWith("62") || code.startsWith("65")
 
-fun resolvePcgName(code: String, bankName: String = "QONTO", customAccounts: Map<String, String> = emptyMap()): String {
+fun resolvePcgName(code: String, bankName: String = "Banque", customAccounts: Map<String, String> = emptyMap()): String {
     customAccounts[code]?.let { return it }
     if (code == "512100" || code == "512000") {
         return "${bankName.ifBlank { "Banque" }} (compte bancaire)"
@@ -353,7 +353,7 @@ fun suggestFromBankLabel(label: String, amount: Double, knownSuppliers: List<Str
     if (Regex("URSSAF|CIPAV|\\bSSI\\b|SECURITE SOCIALE DES INDEP|CARSAT", RegexOption.IGNORE_CASE).containsMatchIn(label)) {
         return BankSuggestion("645200", 0.0, "high", "Cotisations sociales exploitant", "URSSAF", "URSSAF")
     }
-    if (Regex("^JACQUET( HALY)?|ENVOYE DEPUIS QONTO|SALAIRE|REMUNERATION|\\bGERANT\\b|\\bEXPLOITANT\\b|PRELEVEMENT PERSO", RegexOption.IGNORE_CASE).containsMatchIn(label)) {
+    if (Regex("SALAIRE|REMUNERATION|\\bGERANT\\b|\\bEXPLOITANT\\b|PRELEVEMENT PERSO", RegexOption.IGNORE_CASE).containsMatchIn(label)) {
         return BankSuggestion("108000", 0.0, "medium", "Prélèvement personnel exploitant", "Exploitant", "Exploitant")
     }
 

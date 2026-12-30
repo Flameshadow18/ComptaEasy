@@ -74,6 +74,7 @@ fun DashboardScreen(
     onOpenContacts: () -> Unit,
     onOpenAchats: () -> Unit,
     onOpenEtats: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val year = state.selectedYear
@@ -120,8 +121,8 @@ fun DashboardScreen(
                                 .background(
                                     Brush.horizontalGradient(
                                         listOf(
-                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.92f),
-                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.94f),
+                                            MaterialTheme.colorScheme.tertiary.copy(alpha = 0.78f)
                                         )
                                     )
                                 )
@@ -148,9 +149,9 @@ fun DashboardScreen(
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = state.profile.companyName,
+                                        text = state.profile.companyName.ifBlank { "Espace local • Sans compte" },
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
+                                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.92f),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -185,6 +186,47 @@ fun DashboardScreen(
                                     color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
                                 )
                             }
+                        }
+                    }
+                }
+            }
+
+            if (state.profile.companyName.isBlank()) {
+                item {
+                    Surface(
+                        onClick = onOpenSettings,
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("dashboard_complete_profile_banner")
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Mode sans compte actif",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                                Text(
+                                    text = "Ajoutez le nom de votre entreprise quand vous le souhaitez dans Paramètres.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = "Ouvrir Paramètres",
+                                tint = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
                         }
                     }
                 }
@@ -315,7 +357,7 @@ fun DashboardScreen(
                     )
                     ShortcutCard(
                         title = "Banque & Rapprochement",
-                        subtitle = "${state.unreconciledBankCount} ligne(s) à rapprocher • Import CSV Qonto",
+                        subtitle = "${state.unreconciledBankCount} ligne(s) à rapprocher • Import CSV ${state.profile.bankName.ifBlank { "bancaire" }}",
                         badgeText = "${state.pendingCount} à val.",
                         badgeColor = secondaryColor,
                         badgeBg = MaterialTheme.colorScheme.secondaryContainer,

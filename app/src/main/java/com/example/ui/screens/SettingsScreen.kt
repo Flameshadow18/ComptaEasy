@@ -318,10 +318,11 @@ fun SettingsScreen(
                         )
                         Button(
                             onClick = {
+                                val trimmedName = companyName.trim()
                                 viewModel.saveProfile(
                                     CompanyProfileEntity(
                                         id = 1,
-                                        companyName = companyName.trim(),
+                                        companyName = trimmedName,
                                         legalStatus = legalStatus.trim(),
                                         siret = siret.trim(),
                                         rcs = rcs.trim(),

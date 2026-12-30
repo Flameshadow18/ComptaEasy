@@ -216,6 +216,7 @@ fun RelancesScreen(
         ReminderComposeDialog(
             invFull = target,
             contact = contact,
+            companyName = state.profile.companyName,
             context = context,
             onCopy = { text ->
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -236,6 +237,7 @@ fun RelancesScreen(
 private fun ReminderComposeDialog(
     invFull: InvoiceFull,
     contact: ContactEntity?,
+    companyName: String,
     context: Context,
     onCopy: (String) -> Unit,
     onEmailError: () -> Unit,
@@ -245,13 +247,14 @@ private fun ReminderComposeDialog(
     val inv = invFull.invoice
     val who = contact?.contactPerson?.takeIf { it.isNotBlank() } ?: "Madame, Monsieur"
     val defaultSubject = "Relance amiable - Facture N° ${inv.number}"
+    val signature = companyName.trim().ifBlank { "Le service comptabilité" }
     val defaultBody = "Bonjour $who,\n\n" +
         "Sauf erreur ou omission de notre part, nous constatons que la facture N° ${inv.number}, " +
         "d'un montant de ${formatEuro(inv.remainingDue)} et arrivée à échéance le ${formatDate(inv.dueDateMillis)}, " +
         "n'a pas encore été réglée.\n\n" +
         "Nous vous remercions de bien vouloir procéder à son traitement dans les meilleurs délais.\n\n" +
         "Si votre virement a été effectué entre-temps, merci de ne pas tenir compte de cette relance.\n\n" +
-        "Cordialement,\n\nJACQUET NETTOYAGE\nHaly JACQUET"
+        "Cordialement,\n\n$signature"
 
     var toEmail by remember { mutableStateOf(inv.clientEmail.ifBlank { contact?.email.orEmpty() }) }
     var subject by remember { mutableStateOf(defaultSubject) }

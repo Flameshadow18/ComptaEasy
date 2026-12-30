@@ -67,7 +67,8 @@ data class ComptaUiState(
     val tvaSessions: List<TvaSessionEntity> = emptyList(),
     val closedYears: List<ClosedYearEntity> = emptyList(),
     val customAccounts: List<CustomAccountEntity> = emptyList(),
-    val selectedYear: Int = Formatters.currentYear()
+    val selectedYear: Int = Formatters.currentYear(),
+    val isLoaded: Boolean = false
 ) {
     val activeInvoices: List<InvoiceFull>
         get() = invoices.filter { !it.invoice.cancelled }
@@ -195,6 +196,7 @@ class ComptaViewModel(
 ) : ViewModel() {
 
     private val _selectedYear = MutableStateFlow(Formatters.currentYear())
+    private val _isLoaded = MutableStateFlow(false)
 
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 16)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
@@ -229,7 +231,7 @@ class ComptaViewModel(
         PartC(pending, tva, closed, custom, year)
     }
 
-    val uiState: StateFlow<ComptaUiState> = combine(partA, partB, partC) { a, b, c ->
+    val uiState: StateFlow<ComptaUiState> = combine(partA, partB, partC, _isLoaded) { a, b, c, loaded ->
         ComptaUiState(
             profile = a.profile,
             contacts = a.contacts,
@@ -245,7 +247,8 @@ class ComptaViewModel(
             tvaSessions = c.tvaSessions,
             closedYears = c.closedYears,
             customAccounts = c.customAccounts,
-            selectedYear = c.selectedYear
+            selectedYear = c.selectedYear,
+            isLoaded = loaded
         )
     }.stateIn(
         scope = viewModelScope,
@@ -256,6 +259,7 @@ class ComptaViewModel(
     init {
         viewModelScope.launch {
             repo.ensureDefaults()
+            _isLoaded.value = true
             val generated = repo.runRecurringDue()
             if (generated > 0) {
                 emit("$generated facture(s) récurrente(s) générée(s) en brouillon")
